@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="index.css" type="text/css" rel="stylesheet">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CA7AN</title>
+    <script src="https://code.jquery.com/jquery-3.1.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+  </head>
+
+  <body>
+    <div id="background"></div>
+    <div class="container">
+      <div class="content">
+        <h1 id="pageTitle">[cA7An]</h1>
+        <!--<div class="loadingPage">...</div>-->
+        <div class="notSignedIn">
+          <p id="loginButton">login</p><p id="signupButton">signup</p>
+          <form id="login-form">
+            <input id="login-email" type="text" class="form-input" placeholder="email or username" required></input><br>
+            <input id="login-pass" type="password" class="form-input" placeholder="password" required></input><br>
+            <input type="submit" value="Submit"></input>
+          </form>
+          <form id="signup-form">
+            <input id="signup-fname" type="text" class="form-input form-name" placeholder="first name"></input>
+            <input id="signup-lname" type="text" class="form-input form-name" placeholder="last name"></input><br>
+            <input id="signup-uname" type="text" class="form-input" placeholder="username"></input><br>
+            <input id="signup-email" type="email" class="form-input" placeholder="email"></input><br>
+            <input id="signup-pass1" type="password" class="form-input" placeholder="password" required></input><br>
+            <input id="signup-pass2" type="password" class="form-input" placeholder="confirm password" required></input><br>
+            <label class="check-container">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sign up for newsletter@evangedrich.com?
+              <input type="checkbox" id="subscribeNews" name="subscribe">
+              <span class="checkmark"></span>
+            </label>
+            <!--<input type="checkbox"></input><label style="font-size:11px;">Sign up for newsletter@evangedrich.com?</label><br>-->
+            <input type="submit" value="Submit"></input>
+          </form>
+        </div>
+        <div class="signedIn">
+          <p id="createGameButton">create game</p>
+          <ul id="activeUsers" class="menuItems"><li class="inactiveText">no active users</li></ul>
+          <div class="addButtonHere"></div>
+
+          <p id="joinGameButton">join game</p>
+          <ul id="activeInvites" class="menuItems"><li class="inactiveText">no active invites</li></ul>
+
+          <p id="addFriendsButton">add friends</p>
+          <div id="addFriends">
+            <div id="searchContainer" class="friendThing">
+              <input id="searchField" type="text" placeholder="search username"></input>
+              <div id="searchButton">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="40" cy="40" r="20" stroke="white" stroke-width="5" fill="transparent" />
+                  <line x1="53" y1="53" x2="75" y2="75" stroke="white" stroke-width="5" />
+                </svg>
+              </div>
+            </div>
+            <ul id="searchResults" class="friendThing"></ul>
+            <div class="friendThing">requests:</div>
+            <ul id="requestList"><li class="inactiveText">no new friends</li></ul>
+            <div class="friendThing">my friends:</div>
+            <ul id="friendList"><li class="inactiveText">no old friends</li></ul>
+          </div>
+
+          <p id="userInfoButton">user info</p>
+          <ul id="userInfo" class="menuItems"></ul>
+
+          <p id="logoutButton">logout</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- The core Firebase JS SDK is always required and must be listed first -->
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-app.js"></script>
+
+    <!-- TODO: Add SDKs for Firebase products that you want to use
+         https://firebase.google.com/docs/web/setup#available-libraries -->
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-analytics.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-auth.js"></script>
+
+    <script>
+    // Your web app's Firebase configuration
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+    var firebaseConfig = {
+      apiKey: "AIzaSyA5CzoE0QOB8eExx1hPnOpx1g27yVVYPkU",
+      authDomain: "evangedrich-com.firebaseapp.com",
+      databaseURL: "https://evangedrich-com.firebaseio.com",
+      projectId: "evangedrich-com",
+      storageBucket: "evangedrich-com.appspot.com",
+      messagingSenderId: "896563316725",
+      appId: "1:896563316725:web:4d4f7a4a84c386d98082bc",
+      measurementId: "G-GZRRNWYFN4"
+    };
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    firebase.analytics();
+    const db = firebase.firestore();
+    const auth = firebase.auth();
+    </script>
+    <script src="auth.js"></script>
+    <script src="index.js"></script>
+    <script src="gamedata.js"></script>
+  </body>
+
+</html>

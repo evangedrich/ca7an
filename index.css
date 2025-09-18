@@ -1,0 +1,343 @@
+body {
+  background-color: #181818;
+  color: white;
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  margin: 0;
+  /* Make text not selectable */
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none; /* Firefox */
+  -ms-user-select: none; /* IE10+/Edge */
+  user-select: none; /* Standard */
+  cursor: default;
+}
+h1 {
+  margin-top: 0;
+  font-family: 'Major Mono Display', monospace;
+  font-size: 64px;
+  /*text-shadow: 2px 2px darkcyan;*/
+}
+
+#background {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  z-index: -100;
+}
+.shapeBox {
+  position: absolute;
+  top: -2.5vh;
+  width: 2vh;
+  height: 2vh;
+  animation-name: fallspin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  color: gray;
+}
+.shape {
+  stroke: gray;
+  stroke-width: 5;
+  fill: none;
+}
+@keyframes fallspin {
+  0% {transform: rotate(0deg); top: 102.5vh;}
+  100% {transform: rotate(360deg); top: -2.5vh;}
+}
+
+.container {
+  position: relative;
+  width: 600px;
+  height: 100vh;
+  margin: auto;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+}
+.content {
+  margin: 0;
+  width: 100%;
+  position: absolute;
+  top: 50%;
+  -ms-transform: translateY(-50%);
+  transform: translateY(-50%);
+}
+.notSignedIn, .signedIn {
+  display: none;
+}
+p {
+  width: auto;
+  position: relative;
+  margin: auto;
+  margin-bottom: 3px;
+  cursor: pointer;
+}
+p:hover {
+  color: gold;
+}
+#loginButton {
+  width: 38px;
+}
+#signupButton {
+  width: 50px;
+}
+#createGameButton {
+  width: 96px;
+}
+#joinGameButton {
+  width: 75px;
+}
+#addFriendsButton {
+  width: 87px;
+}
+#userInfoButton {
+  width: 67px;
+}
+#logoutButton {
+  width: 53px;
+}
+.openMenuItem:hover::before{
+  content: "^";
+  height: 10px;
+  width: 10px;
+  font-size: 12px;
+  position: absolute;
+  right: -8px;
+  top: 4px;
+}
+form {
+  clear: both;
+  display: none;
+}
+input {
+  background-color: transparent;
+  border: 1px solid white;
+  border-radius: 3px;
+  padding: 5px;
+  color: inherit;
+  margin-top: 20px;
+  font-family: 'Lato', sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+}
+input:focus {
+  background-color: #2A2A2A;
+  outline: none;
+}
+.form-input {
+  width: 200px;
+}
+.form-name {
+  width: 91px;
+}
+input[type=submit] {
+  cursor: pointer;
+  padding: 3px;
+}
+input[type=submit]:hover {
+  color: gold;
+  border-color: gold;
+}
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:active  {
+  -webkit-box-shadow: 0 0 0 30px #181818 inset !important;
+}
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 30px #2A2A2A inset !important;
+}
+input:-webkit-autofill {
+  -webkit-text-fill-color: white !important;
+}
+#logoutButton:hover, #deleteAccount:hover {
+  color: tomato;
+  cursor: pointer;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.activeUser:hover, #passReset:hover, .activeInvite:hover {
+  color: dodgerBlue;
+  cursor: pointer;
+}
+.userInfoItem span:hover {
+  cursor: text;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.userInfoItem span {
+  outline: none;
+}
+.addRemove {
+  line-height: 0px;
+}
+.includedUser > .addRemove {
+  position: absolute;
+  border: 2px solid dodgerBlue;
+  border-top: 2px solid white;
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  animation: spin 1s linear infinite;
+  margin-left: -17px;
+  margin-top: 2px;
+}
+.includedUser {
+  margin-left: 15px;
+}
+.waitingToStart > .spinMe {
+  position: absolute;
+  animation: spin 1s linear infinite;
+  margin-left: -17px;
+  transform-origin: center 60%;
+  margin-top: -6px;
+  font-size: 15px;
+}
+.waitingToStart {
+  margin-left: 14px;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.menuItems {
+  display: none;
+  margin-top: 10px;
+}
+#activeUsers, #activeInvites {
+  margin-bottom: 15px;
+}
+.gameButton, .wait {
+  background-color: transparent;
+  color: white;
+  border: solid 1px white;
+  border-radius: 3px;
+  padding: 5px;
+  font-size: 15px;
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  cursor: pointer;
+  margin-top: 15px;
+}
+.gameButton:hover {
+  background-color: #222222;
+}
+.gameButton:active {
+  color: dodgerBlue;
+  border-color: dodgerBlue;
+}
+.gameButton:focus, .wait:focus {
+  outline: 0;
+}
+.wait {
+  color: gray;
+  border-color: gray;
+  cursor: default;
+}
+.inactiveText {
+  color: gray;
+}
+.inactiveButton {
+  color: gray;
+  border-color: gray;
+  cursor: default;
+}
+
+#addFriends {
+  display: none;
+}
+.friendThing {
+  margin-top: 14px;
+}
+#searchContainer {
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+  height: 32px;
+  width: 190px;
+}
+#searchField {
+  position: absolute;
+  left: 0;
+  width: 148px;
+  margin-top: 0px;
+  background-color: #181818;
+}
+#searchButton {
+  position: absolute;
+  right: 0;
+  top: 2px;
+  width: 24px;
+  height: 24px;
+  border: 1px solid white;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.addFriend:hover {
+  text-decoration: underline;
+  cursor: pointer;
+}
+.request > span:hover {
+  cursor: pointer;
+  text-decoration: underline;
+}
+.deleteFriend:hover {
+  cursor: pointer;
+  color: tomato;
+}
+
+
+.check-container {
+  display: block;
+  position: relative;
+  width: 224px;
+  margin: auto;
+  margin-top: 20px;
+  cursor: pointer;
+  font-size: 11px;
+}
+.check-container input { /* Hide the browser's default checkbox */
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+.checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 10px;
+  width: 10px;
+  background-color: transparent;
+  border: solid 1px white;
+  border-radius: 3px;
+}
+.checkmark:after { /* Create the checkmark/indicator (hidden when not checked) */
+  content: "";
+  position: absolute;
+  display: none;
+}
+.check-container input:checked ~ .checkmark:after { /* Show the checkmark when checked */
+  display: block;
+}
+.check-container .checkmark:after { /* Style the checkmark/indicator */
+  left: 30%;
+  top: 10%;
+  width: 30%;
+  height: 50%;
+  border: solid white;
+  border-width: 0 1px 1px 0;
+  -webkit-transform: rotate(45deg);
+  -ms-transform: rotate(45deg);
+  transform: rotate(45deg);
+}
+
+@media screen and (max-width: 812px) {
+  .container {
+    width: 100vw;
+  }
+  p, ul {
+    font-size: 20px;
+  }
+}

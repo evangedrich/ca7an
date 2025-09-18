@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="style.css" type="text/css" rel="stylesheet">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CA7AN (game)</title>
+    <script src="https://code.jquery.com/jquery-3.1.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1 id="pageTitle">
+        <div class="alert"></div>
+        <div class="buildAlert"></div>
+        <div class="genAlert"></div>
+        <span>[cA7An]</span>
+      </h1>
+      <div class="boardFrame">
+        <div class="boardZoom">
+          <div class="boardZoom-in">
+            <svg class="iconShow" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-width="7" d="M50,25 50,75 M75,50 25,50" stroke="white" />
+            </svg>
+          </div>
+          <div class="boardZoom-none">
+            <svg class="iconShow" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-width="7" d="M15,70 85,70 85,30 15,30 z" stroke="white" fill="none" />
+            </svg>
+          </div>
+          <div class="boardZoom-out">
+            <svg class="iconShow" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-width="7" d="M75,50 25,50" stroke="white" />
+            </svg>
+          </div>
+        </div>
+        <div class="boardContainer" id="board">
+          <svg class="boardSpace" viewBox="-57 -45.30127 114 107.923048" xmlns="http://www.w3.org/2000/svg">
+            <g id="boardTiles"></g>
+            <g id="boardPotentials-under"></g>
+            <g id="boardPieces"></g>
+            <g id="boardPotentials-over"></g>
+            <g id="boardCoords"></g>
+          </svg>
+        </div>
+      </div>
+      <div class="usersContainer"></div>
+      <div id="gameButtonContainer">
+        <div id="diceContainer">
+          <div class="dice" id="die0"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"></svg></div>
+          <div class="dice" id="die1"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"></svg></div>
+        </div>
+        <div class="gameButtons clickableButton" id="showLogButton" onclick="toggleGameLog()">
+          <span class="iconHide">LOG</span>
+          <svg class="iconShow" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-width="4" d="M20,30 80,30 M20,43.3 80,43.3 M20,56.7 80,56.7 M20,70 80,70" />
+          </svg>
+        </div>
+        <div id="gameLog"></div>
+        <div class="gameButtons clickableButton" id="showChatButton" onclick="toggleChat()">
+          <span class="iconHide">CHAT</span>
+          <svg class="iconShow" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect stroke-width="4" x="20" y="26" width="60" height="40" rx="6" fill="transparent" />
+            <line stroke-width="15" x1="60" y1="50" x2="60" y2="70" stroke="#181818" />
+            <path stroke-width="4" d="M51,65 69,78 69,65" fill="transparent" />
+            <!--<circle cx="88" cy="12" r="11" fill="tomato" stroke="none" id="newMsg" />-->
+          </svg>
+          <div id="newMsg"></div>
+          <div id="msgCounter">1000</div>
+        </div>
+        <div id="chat"><div id="chatWrapper"></div><form><input></input></form></div>
+        <div class="gameButtons clickableButton" id="showMusicButton">
+          <span class="iconHide">PLAY</span>
+          <svg class="iconShow" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="29" cy="70" rx="8" ry="6" stroke-width="4" stroke="white" fill="transparent" />
+            <ellipse cx="64" cy="60" rx="8" ry="6" stroke-width="4" stroke="white" fill="transparent" />
+            <path stroke-width="4" d="M37,70 37,30 72,20 72,60 M37,40 72,30" fill="transparent" />
+            <line class="crossOut" x1="12" y1="88" x2="88" y2="12" stroke-width="4" stroke="white" fill="transparent" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="cardBar">
+        <div class="cardBox">
+          <div class="card brickCard  resCard" id="res-brick">0</div>
+          <div class="card lumberCard resCard" id="res-lumber">0</div>
+          <div class="card grainCard  resCard" id="res-grain">0</div>
+          <div class="card woolCard   resCard" id="res-wool">0</div>
+          <div class="card oreCard    resCard" id="res-ore">0</div>
+          <div class="spacer"></div>
+          <div class="card kCard cardDev" id="kCard">?</div>
+          <div class="card rCard cardDev" id="rCard">?</div>
+          <div class="card yCard cardDev" id="yCard">?</div>
+          <div class="card mCard cardDev" id="mCard">?</div>
+        </div>
+      </div>
+      <div class="buttonBar-left buttonBar">
+        <div class="button-quit butt">
+          <span class="iconHide">QUIT</span>
+          <svg class="iconShow" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-width="3" d="M25,25 75,75 M75,25 25,75" />
+          </svg>
+        </div>
+        <div class="button-dev butt">
+          <span class="iconHide">DEV CARD</span>
+          <svg class="iconShow" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect stroke-width="3" x="30" y="20" width="40" height="60" points="30,20 70,20 70,80 30,80" rx="5" />
+            <text x="40" y="67" font-size="50" fill="gray" stroke="none">?</text>
+          </svg>
+        </div>
+        <div class="button-trade butt">
+          <span class="iconHide">TRADE</span>
+          <svg class="iconShow" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-width="3" d="M30,75 30,25 M15,40 30,25 45,40 M70,75 70,25 M55,60 70,75 85,60" />
+          </svg>
+        </div>
+      </div>
+      <div class="buttonBar-right buttonBar">
+        <div class="button-next butt">
+          <span class="iconHide">NEXT</span>
+          <svg class="iconShow" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-width="4" d="M25,50 75,50 M50,25 75,50 50,75" />
+          </svg>
+        </div>
+        <div class="button-dice butt">
+          <span class="iconHide">ROLL</span>
+          <svg class="iconShow" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect stroke-width="3" x="25" y="25" width="40" height="40" rx="4" />
+            <rect stroke-width="3" x="35" y="35" width="40" height="40" rx="4" fill="#181818"/>
+            <circle cx="46" cy="46" r="3" fill="gray"/><circle cx="55" cy="55" r="3" fill="gray"/><circle cx="64" cy="64" r="3" fill="gray"/>
+          </svg>
+        </div>
+        <div class="button-check butt">
+          <span class="iconHide">OK</span>
+          <svg class="iconShow" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <polyline stroke-width="4" points="25,50 45,75 75,25" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+
+
+
+    <!-- The core Firebase JS SDK is always required and must be listed first -->
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-app.js"></script>
+
+    <!-- TODO: Add SDKs for Firebase products that you want to use
+         https://firebase.google.com/docs/web/setup#available-libraries -->
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-analytics.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-auth.js"></script>
+
+    <script>
+      // Your web app's Firebase configuration
+      // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+      var firebaseConfig = {
+        apiKey: "AIzaSyA5CzoE0QOB8eExx1hPnOpx1g27yVVYPkU",
+        authDomain: "evangedrich-com.firebaseapp.com",
+        databaseURL: "https://evangedrich-com.firebaseio.com",
+        projectId: "evangedrich-com",
+        storageBucket: "evangedrich-com.appspot.com",
+        messagingSenderId: "896563316725",
+        appId: "1:896563316725:web:4d4f7a4a84c386d98082bc",
+        measurementId: "G-GZRRNWYFN4"
+      };
+      // Initialize Firebase
+      firebase.initializeApp(firebaseConfig);
+      firebase.analytics();
+      var db = firebase.firestore();
+      var auth = firebase.auth();
+
+      /*
+      // game info - to be initialized in index.html by game host
+      var gameRef = db.collection("games").doc("gameID");
+      var devCardDeck = [];
+      for (var k=0; k<20; k++) {
+        devCardDeck.push("k");
+      }
+      for (var vp=0; vp<5; vp++) {
+        devCardDeck.push("vp");
+      }
+      for (var r=0; r<3; r++) {
+        devCardDeck.push("r");
+        devCardDeck.push("m");
+        devCardDeck.push("y");
+      }
+      for (var i = devCardDeck.length - 1; i > 0; i--) { // the old Fisher-Yates deck shuffle
+        var j = Math.floor(Math.random() * i);
+        var tempo = devCardDeck[i];
+        devCardDeck[i] = devCardDeck[j];
+        devCardDeck[j] = tempo;
+      }
+      gameRef.set({
+        players: ["player1","player2","player3","player4","player5","player6"],
+        dice: [0,0],
+        devCardDeck: devCardDeck,
+        gameState: {
+          builders: [],
+          order: ["player1","player2","player3","player4","player5","player6"],
+          phase: "initial",
+          ready: false
+        },
+        turns: 0,
+        ready: true,
+        mustDiscardHalf: [],
+        gameLog: [],
+        chat: []
+      });
+      var defaultPlayer = {
+        username: "default",
+        color: "gray",
+        vp: 0,
+        cards: { brick:0, lumber:0, grain:0, wool:0, ore:0 },
+        devCards: { k:0, r:0, y:0, m:0 },
+        road: 0,
+        army: 0,
+        devRoad: false,
+        devVP: 0,
+        longestRoad: false,
+        largestArmy: false,
+        myTurn: false,
+        canRoll: false,
+        canBuild: false,
+        settlements: [],
+        hasPort: { three:false, brick:false, lumber:false, grain:false, wool:false, ore:false },
+        trade: { isActive: false, partners: [], give: {brick:0,lumber:0,grain:0,wool:0,ore:0}, take: {brick:0,lumber:0,grain:0,wool:0,ore:0} }
+      };
+      //let playerColors = ["#FF7F3A","#1883BC","#E63946","darkcyan","#D5E354","#942263"];
+      for (var i=1; i<=6; i++) {
+        gameRef.collection("players").doc("player"+i).set(defaultPlayer)
+        .then(function(docRef) { console.log("Document successfuly written!"); })
+        .catch(function(error) { console.error("Error adding document: ", error); });
+      }*/
+
+    </script>
+    <script src="users.js"></script>
+    <script src="board.js"></script>
+    <script src="moves.js"></script>
+
+  </body>
+
+</html>

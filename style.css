@@ -1,0 +1,968 @@
+body {
+  background-color: #181818;
+  color: white;
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  /* Make text not selectable */
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none; /* Firefox */
+  -ms-user-select: none; /* IE10+/Edge */
+  user-select: none; /* Standard */
+}
+
+h1 {
+  font-family: 'Major Mono Display', monospace;
+}
+
+.container {
+  position: absolute;
+  margin: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  text-align: center;
+}
+
+#pageTitle {
+  text-align: center;
+  z-index: 1;
+}
+
+.alert, .buildAlert, .genAlert {
+  position: absolute;
+  width: 50vw;
+  height: 36px;
+  background-color: #181818;
+  margin-left: 25vw;
+  border: 1px solid white;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 34px;
+  display: none;
+}
+.alert-timer {
+  position: relative;
+  float: left;
+  margin-top: 4px;
+  margin-left: 4px;
+  height: 26px;
+  width: 26px;
+  transform: rotate(-90deg);
+}
+.alert-timer > circle {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: stroker 50s ease-out forwards;
+}
+@keyframes stroker {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.alert-click {
+  position: relative;
+  float: right;
+  margin-top: 4px;
+  height: 26px;
+  width: 26px;
+  cursor: pointer;
+  stroke: white;
+  stroke-width: 4;
+}
+.alert-selected {
+  stroke-width: 8;
+}
+
+.boardZoom {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+}
+.boardZoom-in, .boardZoom-out, .boardZoom-none {
+  width: inherit;
+  width: 25px;
+  height: 25px;
+  margin: 5px;
+  box-sizing: border-box;
+  border: 2px solid white;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.boardZoom-in:active, .boardZoom-out:active, .boardZoom-none:active {
+  background-color: rgba(200,200,200,0.2);
+}
+.boardFrame {
+  position: relative;
+  margin: auto;
+  width: 800px;
+  height: 70vh;
+  overflow: hidden;
+}
+.boardContainer {
+  position: absolute;
+  left: 135px;
+  min-height: inherit;
+  height: auto; /*433*/
+  width:  530px; /*550*/
+  margin: 0;
+  top: 50%;
+  -ms-transform: translateY(-50%);
+  transform: translateY(-50%);
+  transition: transform 200ms;
+  transition-timing-function: linear;
+}
+.boardSpace {
+  z-index: -1;
+}
+.boardLine {
+  stroke: white;/*mediumturquoise; violet;*/
+  stroke-width: 0.25 ;
+  stroke-linecap: round;
+}
+.potentialSett {
+  cursor: pointer;
+  fill: transparent;
+  stroke: #4A4A4A;
+  stroke-width: 0.25;
+  stroke-dasharray: 0.25 0.5;
+}
+.potentialRoad {
+  stroke: transparent;
+  stroke-width: 2;
+}
+.potentialCity {
+  cursor: pointer;
+  fill: transparent;
+}
+.roadBuilding1, .roadBuilding2 {
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  animation-name: pulseStroke;
+  animation-duration: 300ms;
+  animation-iteration-count: infinite;
+  animation-timing-function: steps(2,jump-none);
+  animation-direction: normal;
+}
+.potentialRobber-clickable {
+  stroke: #4A4A4A;
+  stroke-dasharray: 0.25 0.75;
+}
+.potentialRobber-clickable:hover {
+  cursor: pointer;
+  stroke: white;
+  stroke-dasharray: none;
+}
+.potentialRobber-clicked {
+  stroke-dasharray: none;
+  animation-name: pulseStroke;
+  animation-duration: 300ms;
+  animation-iteration-count: infinite;
+  animation-timing-function: steps(2,jump-none);
+  animation-direction: normal;
+}
+.clickableUserIcon {
+  cursor: pointer;
+  border: 2px solid white;
+  box-sizing: border-box;
+  line-height: 38px;
+  animation-name: pulseBorder;
+  animation-duration: 300ms;
+  animation-iteration-count: infinite;
+  animation-timing-function: steps(2,jump-none);
+  animation-direction: normal;
+}
+@keyframes pulseBorder {
+  from {border: none; line-height: 42px;}
+  to {border: 2px solid white; line-height: 38px;}
+}
+.flashingNumber {
+  animation-name: pulseColor;
+  animation-duration: 300ms;
+  animation-iteration-count: infinite;
+  animation-timing-function: steps(2,jump-none);
+  animation-direction: normal;
+}
+@keyframes pulseColor {
+  from {color: white;}
+  to {color: tomato;}
+}
+.hexFill2 {
+  fill: transparent;
+}
+.activeSett {
+  r: 1.625;
+  animation-name: pulseFill;
+  animation-duration: 300ms;
+  animation-iteration-count: infinite;
+  animation-timing-function: steps(2,jump-none);
+  animation-direction: normal;
+}
+@keyframes pulseFill {
+  from {fill: transparent;/*transform: rotate(0deg);*/}
+  to {fill: white;/*transform: rotate(360deg);*/}
+}
+.activeRoad {
+  stroke-width: 1;
+  stroke-dasharray: 0;
+  animation-name: pulseStroke;
+  animation-duration: 300ms;
+  animation-iteration-count: infinite;
+  animation-timing-function: steps(2,jump-none);
+  animation-direction: normal;
+}
+@keyframes pulseStroke {
+  from {stroke: transparent;/*transform: rotate(0deg);*/}
+  to {stroke: white;/*transform: rotate(360deg);*/}
+}
+.activeCity {
+  stroke-width: 0.5;
+  animation-name: pulseStroke;
+  animation-duration: 300ms;
+  animation-iteration-count: infinite;
+  animation-timing-function: steps(2,jump-none);
+  animation-direction: normal;
+}
+.pRST-noclick {
+  cursor: default;
+}
+.pRST-click {
+  cursor: pointer;
+}
+/*.hexFill {
+  fill: transparent;
+}
+.hexFill:hover {
+  fill: orange;
+}*/
+
+.usersContainer {
+  position: fixed;
+  min-height: 60px;
+  top: 0;
+  margin: 20px;
+}
+.userBox {
+  position: relative;
+  height:75px;
+  min-width: 170px;
+  margin-bottom: 5px;
+}
+.turnMarker {
+  position: absolute;
+  height: 70px;
+  width: 2px;
+  background-color: gray;
+  top: 4px;
+  left: -8px;
+  border-radius: 1em;
+}
+.buildTurn {
+  border: 1px solid gray;
+  background-color: transparent;
+}
+.userName {
+  position: relative;
+  float: left;
+  height: 25px;
+  padding-left: 2px;
+  font-size: 18px;
+  line-height: 27px;
+  /*text-transform: uppercase;*/
+}
+.userTrade {
+  position: relative;
+  float: left;
+  width: 20px;
+  height: 20px;
+  margin: 2.5px;
+}
+.userTrade > svg {
+  stroke: dimgray;
+  fill: none;
+}
+.activeTrade > svg {
+  animation-name: pulseStroke2;
+  animation-duration: 300ms;
+  animation-iteration-count: infinite;
+  animation-timing-function: steps(2,jump-none);
+  animation-direction: normal;
+  cursor: pointer;
+}
+@keyframes pulseStroke2 {
+  from {stroke: dimgray;}
+  to {stroke: turquoise;}
+}
+.clickableTrade > svg {
+  stroke: white;
+  cursor: pointer;
+}
+.tradeOffer {
+  position: relative;
+  float: left;
+  height: 20px;
+  min-width: 20px;
+  margin: 2.5px;
+  font-weight: 400;
+  display: none;
+}
+.userIcon {
+  position: relative;
+  float: left;
+  clear: left;
+  height: 46px;
+  width: 46px;
+  margin-left: 2px;
+  background-color: gray;
+  line-height: 42px;
+  text-align: center;
+  font-size: 30px;
+  color: #181818;
+  font-weight: bolder;
+}
+.userVPdev {
+  text-align: right;
+  line-height: 25px;
+  font-size: 15px;
+}
+.userInfo {
+  position: relative;
+  float: left;
+  height: 46px;
+  font-size: 18px;
+  line-height: 25px;
+}
+.userInfoCard {
+  position: relative;
+  float: left;
+  width: 13px;
+  height: 18px;
+  margin-top: 3px;
+  border-radius: 2px;
+  border: 1px solid white;
+  line-height: 16px;
+  text-align: center;
+  font-size: 14px;
+  box-sizing: border-box;
+  margin-right: -10px;
+}
+.infoCol {
+  float: left;
+}
+.userRes, .userDev {
+  position: relative;
+  height: 21px;
+  width: 46px;
+  margin-left: 10px;
+}
+.userResTot {
+  text-align: right;
+}
+.userRds, .userKni {
+  position: relative;
+  height: 21px;
+}
+
+.tradeBox {
+  display: none;
+  position: relative;
+  height:75px;
+  min-width: 170px;
+  margin-bottom: 5px;
+}
+.tradeTitle {
+  position: relative;
+  float: left;
+  height: 25px;
+  padding-left: 2px;
+  font-size: 18px;
+  line-height: 27px;
+  text-transform: uppercase;
+  color: gray;
+}
+.tradeType-active {
+  color: white;
+}
+.tradeType-inactive {
+  cursor: pointer;
+}
+.tradeCardContainer {
+  clear: both;
+}
+.tradeCards {
+  position: relative;
+  float: left;
+  height: 46px;
+  width: 20px;
+  margin-left: 2px;
+  margin-right: 3px;
+  line-height: 42px;
+  text-align: center;
+  font-size: 30px;
+  color: #181818;
+  font-weight: bolder;
+}
+.tradeCard-plus, .tradeCard-minus {
+  height: 9px;
+  width: 20px;
+  font-size: 13px;
+  line-height: 9px;
+  font-weight: bolder;
+  cursor: pointer;
+}
+.tradeCard-value {
+  height: 28px;
+  width: 20px;
+  box-sizing: border-box;
+  border-radius: 2px;
+  border-style: solid;
+  border-width: 2px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: bold;
+}
+.tradeCards-reset {
+  float: left;
+  height: 20px;
+  width: 20px;
+  margin-top: 13px;
+  margin-left: 2px;
+  box-sizing: border-box;
+  border: 2px solid dimgray;
+  border-radius: 50%;
+}
+.reset-active {
+  border-color: lightgrey;
+}
+.reset-inactive > svg {
+  stroke: dimgray;
+  fill: none;
+}
+.reset-active > svg {
+  stroke: lightgrey;
+  cursor: pointer;
+}
+
+
+#gameButtonContainer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin: 25px;
+}
+#diceContainer {
+  position: absolute;
+  width: 96px;
+  height: 40px;
+  top: 0;
+  right: 0;
+  margin-right: 1px;
+}
+.dice {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  top: 0;
+  margin-left: 10px;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+  border: 2px solid white;
+  border-radius: 2px;
+}
+#die0 {
+  left: 0;
+}
+#die1 {
+  right: 0;
+}
+.gameButtons {
+  position: relative;
+  float: right;
+  clear: both;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
+  border: 2px solid white;
+  box-sizing: border-box;
+  border-radius: 50%;
+  padding-top: 0px;
+  font-size: 11px;
+  line-height: 20px;
+  cursor: pointer;
+}
+.gameButtons:hover {
+  padding-top: 8px;
+}
+.gameButtons:hover .iconHide {
+  display: block;
+}
+.gameButtons:hover .iconShow {
+  display: none;
+}
+#showLogButton {
+  margin-top: 50px;
+}
+#gameLog, #chat {
+  position: relative;
+  float: right;
+  clear: both;
+  width: 180px;
+  min-height: auto;
+  max-height: 120px;
+  margin-bottom: 12px;
+  font-size: 11px;
+  text-align: right;
+  padding: 5px;
+  overflow: scroll;
+  display: none;
+  padding-right: 12px;
+  margin-right: -7px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+#gameLog p, #chat p {
+  margin-top: 0;
+  margin-bottom: 7px;
+}
+#chat {
+  max-height: 160px;
+}
+#newMsg {
+  position: absolute;
+  width: 23%;
+  height: 23%;
+  top: 0px;
+  right: 0px;
+  background-color: tomato;
+  border-radius: 50%;
+  display: none;
+}
+#msgCounter {
+  display: none;
+}
+#chat input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background-color: #333333;
+  color: white;
+  padding: 3px;
+  padding-left: 7px;
+  padding-right: 7px;
+  box-sizing: border-box;
+  font-size: 11px;
+  text-align: left;
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  border-radius: 1em;
+  box-shadow: 0px 196px 0px 200px #181818;
+}
+#chat form {
+  position: sticky;
+  bottom: 0;
+}
+.msg-sender, #chat>p>b {
+  font-size: 9px;
+}
+#gameLog::-webkit-scrollbar, #chat::-webkit-scrollbar {
+  display: none;
+}
+
+.buttonBar-right {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  min-width: 60px;
+  height: 60px;
+}
+.buttonBar-left {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  min-width: 60px;
+  height: 60px;
+}
+.cardBar {
+  position: absolute;
+  margin: auto;
+  bottom: 20px;
+  left: 0px;
+  width: 100%;
+  height: 90px;
+  z-index: 0;
+}
+.cardBox {
+  position: relative;
+  margin: auto;
+  padding-left: 10px;
+  width: 641px;
+  height: 100%;
+}
+.card {
+  position: relative;
+  float: left;
+  height: 90px;
+  width: 60px;
+  margin-right: 10px;
+  box-sizing: border-box;
+  border: 2px dashed gray;
+  border-radius: 7px;
+  text-align: center;
+  line-height: 78px;
+  font-size: 50px;
+  color: gray;
+  cursor: default;
+}
+.resCard.clickableCard {
+  animation-name: wiggle;
+  animation-duration: 300ms;
+  animation-timing-function: linear;
+}
+@keyframes wiggle {
+  0% {transform: rotate(0deg);}
+  25% {transform: rotate(5deg);}
+  50% {transform: rotate(-5deg);}
+  75% {transform: rotate(5deg);}
+  100% {transform: rotate(0deg);}
+}
+.brickCard {
+  border: 2px solid #A34730;
+  color: #A34730;
+}
+.lumberCard {
+  border: 2px solid #146857;
+  color: #146857;
+}
+.grainCard {
+  border: 2px solid #D3B64E;
+  color: #D3B64E;
+}
+.woolCard {
+  border: 2px solid #57C17A;
+  color: #57C17A;
+}
+.oreCard {
+  border: 2px solid #675896;
+  color: #675896;
+}
+.cardDev {
+  border: 2px solid white;
+  color: white;
+  text-transform: uppercase;
+}
+.devQ {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 17px;
+  height: 24px;
+  font-size: 17px;
+  line-height: normal;
+  text-align: center;
+  font-weight: 400;
+}
+.emptyPile {
+  border: 2px dashed gray;
+  color: gray;
+}
+.spacer {
+  position: relative;
+  float: left;
+  width: 1px;
+  height: 100%;
+  background-color: gray;
+  margin-right: 10px;
+}
+.clickableCard {
+  cursor: pointer;
+}
+.brickFont {
+  color: #A34730;
+}
+.lumberFont {
+  color: #146857;
+}
+.grainFont {
+  color: #D3B64E;
+}
+.woolFont {
+  color: #57C17A;
+}
+.oreFont {
+  color: #675896;
+}
+.resCard-anti {
+  display: none;
+  position: absolute;
+  width: 51px;
+  height: 28px;
+  border: solid 2px;
+  border-color: inherit;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+  border-bottom: none;
+  top: -24px;
+  left: -2px;
+  text-align: left;
+  padding-left: 5px;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 20px;
+  cursor: pointer;
+  z-index: -10;
+}
+.brickBorder {
+  color: #A34730;
+  border-color: #A34730;
+}
+.lumberBorder {
+  color: #146857;
+  border-color: #146857;
+}
+.grainBorder {
+  color: #D3B64E;
+  border-color: #D3B64E;
+}
+.woolBorder {
+  color: #57C17A;
+  border-color: #57C17A;
+}
+.oreBorder {
+  color: #675896;
+  border-color: #675896;
+}
+.tradeOffer {
+  position: relative;
+  float: left;
+  height: 20px;
+  min-width: 20px;
+  margin: 2.5px;
+  font-weight: 400;
+  display: none;
+}
+.miniCard {
+  position: relative;
+  float: left;
+  font-size: 11px;
+  font-weight: bolder;
+  border-radius: 2px;
+  height: 16px;
+  width: 16px;
+  line-height: 16px;
+  margin-top: 2px;
+  margin-right: 3px;
+  color: #181818;
+  text-align: center;
+}
+.miniSpacer {
+  position: relative;
+  float: left;
+  width: 1px;
+  height: 20px;
+  background-color: gray;
+  margin-right: 4px;
+  margin-left: 1px;
+}
+.miniButton {
+  position: relative;
+  float: left;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  margin-right: -3px;
+}
+.miniButton > svg {
+  stroke: gray;
+  fill: none;
+}
+.miniClickable > svg {
+  stroke: white;
+  cursor: pointer;
+}
+.miniSelect-yes > svg {
+  stroke: limegreen;
+}
+.miniSelect-no > svg {
+  stroke: tomato;
+}
+.brickBg {
+  background-color: #A34730;
+}
+.lumberBg {
+  background-color: #146857;
+}
+.grainBg {
+  background-color: #D3B64E;
+}
+.woolBg {
+  background-color: #57C17A;
+}
+.oreBg {
+  background-color: #675896;
+}
+
+.butt {
+  position: relative;
+  float: right;
+  border-radius: 50%;
+  cursor: default;
+  width: 60px;
+  height: 60px;
+  margin-left: 10px;
+  color: gray;
+  box-sizing: border-box;
+  border: 2px solid gray;
+  line-height: 58px;
+  text-align: center;
+  font-size: 18px;
+}
+.butt > svg {
+  stroke: gray;
+  fill: none;
+}
+.clickableButton  {
+  border-color: white;
+  color: white;
+  cursor: pointer;
+}
+.clickableButton>svg {
+  stroke: white;
+}
+.clickableButton>svg>text, .clickableButton.button-dice>svg>circle {
+  fill: white;
+}
+.noClick {
+  cursor: default;
+}
+.yesClick {
+  cursor: pointer;
+}
+.yesClick:active {
+  color: transparent;
+  background-color: transparent;
+  border-color: transparent;
+}
+.instructionalText {
+  position: absolute;
+  top: -21px;
+  left: 10px;
+  height: 15px;
+  width: 340px;
+  line-height: 15px;
+  font-size: 15px;
+  text-align: center;
+}
+.activeButton {
+  animation-name: pulse;
+  animation-duration: 350ms;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-out;
+  animation-direction: alternate;
+}
+@keyframes pulse {
+  from {background-color: transparent;/*transform: rotate(0deg);*/}
+  to {background-color: rgba(255,255,255,0.15); /*#078;transform: rotate(360deg);*/}
+}
+.activeDice {
+  animation-name: flashBg;
+  animation-duration: 300ms;
+  animation-iteration-count: infinite;
+  animation-timing-function: steps(2,jump-none);
+  animation-direction: normal;
+}
+@keyframes flashBg {
+  from {background-color: transparent;/*transform: rotate(0deg);*/}
+  to {background-color: rgba(255,255,255,0.15); /*#078;transform: rotate(360deg);*/}
+}
+
+.spinClass {
+  animation-name: threesixty;
+  animation-duration: 500ms;
+  animation-iteration-count: 1;
+  animation-timing-function: ease;
+}
+@keyframes threesixty {
+  from {transform: rotate(0deg);}
+  to {transform: rotate(360deg);}
+}
+
+.button-trade {
+  float: left;
+  font-size: 16px;
+}
+
+.button-dev {
+  float: left;
+  line-height: 1.2em;
+  font-size: 15px;
+}
+.button-dev span {
+  padding: 8px;
+}
+
+.button-quit {
+  float: left;
+  margin-left: 0px;
+  font-size: 20px;
+  cursor: pointer;
+}
+.button-quit:hover {
+  border-color: tomato;
+  color: tomato;
+}
+
+.iconHide {
+  display: none;
+}
+.butt:hover .iconHide {
+  display: block;
+}
+.butt:hover .iconShow {
+  display: none;
+}
+.crossOut {
+  display: none;
+}
+
+#poem {
+  display: none;
+  margin-top: 7.1vh;
+  font-size: 1.8vh;
+  line-height: 2.1vh;
+}
+.sec {
+  display: none;
+}
+#poem>.sec>a {
+  text-decoration: none;
+  color: white;
+  cursor: pointer;
+}
+#poem>.sec>a:hover {
+  text-decoration: underline;
+}
+#exitGame {
+  display: none;
+  position: relative;
+  font-size: 1.8vh;
+  line-height: 2.3vh;
+  height: 2.3vh;
+  width: 6vh;
+  border-radius: 0.3vh;
+  background-color: #181818;
+  color: white;
+  cursor: pointer;
+  margin: auto;
+}
+#exitGame:hover {
+  color: #181818;
+  background-color: white;
+}
+#exitGame:active {
+  background-color: gray;
+}
